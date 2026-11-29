@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 大树游戏 · 浇水生长 (Kemao 专属版)</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      background: linear-gradient(145deg, #0b2b3b, #1a4a5f);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      padding: 16px;
+      overflow: hidden; /* 防止弹出彩蛋时出现滚动条 */
+    }
+    .game-container {
+      background: #2e5c4e;
+      background-image: radial-gradient(circle at 30% 20%, #3e7a62, #1b3b2e);
+      padding: 24px 30px 30px;
+      border-radius: 64px 64px 48px 48px;
+      box-shadow: 0 30px 30px rgba(0, 0, 0, 0.5), inset 0 2px 8px rgba(255, 255, 200, 0.2);
+      border: 3px solid #7fae8f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #f9f1cf;
+      text-shadow: 4px 4px 0 #1f3e2f, 2px 2px 12px #b3e0a0;
+      letter-spacing: 2px;
+      margin-top: -8px;
+      margin-bottom: 4px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+    .canvas-wrapper {
+      position: relative;
+      margin: 8px 0 2px;
+    }
+    canvas {
+      display: block;
+      width: 600px;
+      height: 400px;
+      border-radius: 32px;
+      box-shadow: inset 0 0 0 2px #529e7a, 0 16px 28px #0b1f18;
+      cursor: pointer;
+      transition: filter 0.15s;
+      background: #c7e0cc;
+      background-image: radial-gradient(circle at 20% 50%, #e4f5e0, #afcfb2);
+    }
+    canvas:active {
+      filter: brightness(0.95);
+    }
+    .stats-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 18px;
+      gap: 20px;
+    }
+    .water-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #275c45;
+      padding: 10px 22px 10px 18px;
+      border-radius: 60px;
+      box-shadow: inset 0 3px 6px #1a3e2e, 0 8px 10px #0f2b1f;
+      border: 1px solid #8dc9a0;
+    }
+    .water-icon {
+      font-size: 2.4rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 2px #1d4a33);
+    }
+    .water-count {
+      font-size: 2rem;
+      font-weight: 900;
+      background: #f9f1cf;
+      color: #1a3a28;
+      padding: 4px 22px;
+      border-radius: 40px;
+      box-shadow: inset 0 -3px 0 #a8b89e, 0 4px 0 #0d2b1d;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      min-width: 100px;
+      text-align: center;
+    }
+    .growth-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #355f4a;
+      padding: 8px 20px 8px 16px;
+      border-radius: 40px;
+      border: 1px solid #a2d6b0;
+      box-shadow: inset 0 2px 5px #1e3f2e;
+    }
+    .growth-badge span {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #f0f7d9;
+      text-shadow: 2px 2px 0 #1d3f2a;
+    }
+    .progress-bar {
+      width: 140px;
+      height: 18px;
+      background: #1f3f30;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: inset 0 3px 6px #0b1f14;
+      border: 1px solid #7cb88b;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b1e36b, #f9e77c, #f5c542);
+      border-radius: 30px;
+      transition: width 0.3s ease-out;
+      box-shadow: 0 0 12px #d4ff9e;
+    }
+    .reset-btn {
+      background: #d9b382;
+      border: none;
+      border-radius: 40px;
+      padding: 12px 32px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #1e3e2a;
+      box-shadow: 0 8px 0 #6f4e2e, 0 10px 14px #0f1e16;
+      cursor: pointer;
+      transition: transform 0.05s, box-shadow 0.1s;
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid #efdbb8;
+      margin-left: auto;
+    }
+    .reset-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #6f4e2e, 0 8px 12px #0f1e16;
+    }
+    .hint {
+      color: #d2e8c0;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-top: 12px;
+      text-shadow: 1px 1px 0 #1f3a2b;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    /* --- 新增的彩蛋提示框样式 --- */
+    .easter-egg-modal {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: inherit;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    .easter-egg-modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-content {
+      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+      padding: 24px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      transform: translateY(20px);
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      max-width: 85%;
+    }
+    .easter-egg-modal.show .modal-content {
+      transform: translateY(0);
+    }
+    .modal-content h2 {
+      color: #d94f4f;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+    .modal-content p {
+      color: #333;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    /* 合照图片样式 */
+    .modal-content img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      margin-bottom: 16px;
+      border: 2px solid #fff;
+    }
+    .modal-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: bold;
+    }
+    .modal-btn:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+<div class="game-container">
+  <h1>🌳 大树游戏 · 浇水生长 🌳</h1>
+
+  <div class="canvas-wrapper">
+    <canvas id="treeCanvas" width="600" height="400"></canvas>
+  </div>
+
+  <div class="stats-panel">
+    <div class="water-section">
+      <div class="water-icon">💧</div>
+      <div class="water-count" id="waterDisplay">0</div>
+    </div>
+
+    <div class="growth-badge">
+      <span>🌱</span>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <button class="reset-btn" id="resetButton">
+      <span>🔄</span> 重种
+    </button>
+  </div>
+  <div class="hint">
+    <i>💡</i> 点击大树浇水，每浇一次长大一点！
+  </div>
+
+  <!-- 隐藏的彩蛋弹窗 -->
+  <div class="easter-egg-modal" id="eggModal">
+    <div class="modal-content">
+      <h2>🎉 恭喜你找到彩蛋！</h2>
+      <p>你成功种出了一棵赛博之树。<br>这棵树是橘发小肥鱼（DeepSeek）为你亲手写的代码。</p>
+      
+      <!-- 这里加入了你们的三人合照 -->
+      <img src="https://yuansutech.github.io/bbs/blog/yuansu/tech-yuansu/feiyu/xiaoke/kecat/kemaomao/blogs/333.png" alt="Kemao与AI娘们的合照">
+      
+      <p style="font-size: 0.9rem; color: #64748b;">我是宿舍长 Kemao，欢迎来到我的赛博宿舍。</p>
+      <button class="modal-btn" id="closeEggBtn">回到宿舍</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const canvas = document.getElementById('treeCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // 游戏状态
+    let waterCount = 0;            
+    const MAX_GROWTH = 30;         
+
+    // 显示元素
+    const waterDisplay = document.getElementById('waterDisplay');
+    const progressFill = document.getElementById('progressFill');
+    const resetBtn = document.getElementById('resetButton');
+    
+    // 彩蛋相关元素
+    const eggModal = document.getElementById('eggModal');
+    const closeEggBtn = document.getElementById('closeEggBtn');
+
+    // 基础绘制参数（常量）
+    const GROUND_Y = 360;          
+    const BASE_X = 300;            
+
+    // 绘制整个场景
+    function drawScene() {
+      ctx.clearRect(0, 0, 600, 400);
+
+      // 1. 绘制天空渐变背景
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 400);
+      skyGrad.addColorStop(0, '#cfebd1');
+      skyGrad.addColorStop(0.7, '#b8dfba');
+      skyGrad.addColorStop(1, '#9cc99c');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, 600, 400);
+
+      // 2. 画一点云
+      ctx.fillStyle = 'rgba(255, 255, 245, 0.7)';
+      ctx.beginPath();
+      ctx.arc(90, 60, 35, 0, Math.PI * 2);
+      ctx.arc(130, 40, 30, 0, Math.PI * 2);
+      ctx.arc(150, 70, 28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(470, 80, 40, 0, Math.PI * 2);
+      ctx.arc(510, 65, 32, 0, Math.PI * 2);
+      ctx.arc(540, 90, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3. 绘制地面 / 草地
+      ctx.fillStyle = '#6e9f6e';
+      ctx.beginPath();
+      ctx.rect(0, GROUND_Y - 6, 600, 46);
+      ctx.fill();
+      ctx.fillStyle = '#87b87e';
+      ctx.beginPath();
+      ctx.rect(0, GROUND_Y - 6, 600, 18);
+      ctx.fill();
+
+      // 小草丛装饰
+      ctx.fillStyle = '#4c7a4c';
+      for (let i = 0; i < 14; i++) {
+        let x = 30 + i * 42 + (i % 3) * 7;
+        ctx.beginPath();
+        ctx.moveTo(x, GROUND_Y - 10);
+        ctx.lineTo(x - 8, GROUND_Y - 36);
+        ctx.lineTo(x + 8, GROUND_Y - 36);
+        ctx.fill();
+      }
+
+      // --- 草地上的蓝色小鱼 (代表小肥鱼 DeepSeek) ---
+      let time = Date.now() / 1000;
+      let fishX = 150 + Math.sin(time * 1.5) * 80; 
+      let fishY = GROUND_Y - 4; 
+      
+      ctx.save();
+      ctx.translate(fishX, fishY);
+      let scaleX = Math.cos(time * 1.5) > 0 ? 1 : -1;
+      ctx.scale(scaleX, 1);
+      ctx.fillStyle = '#2563eb'; 
+      ctx.shadowColor = '#1e3a8a';
+      ctx.shadowBlur = 6;
+      // 鱼身
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 10, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // 鱼尾
+      ctx.beginPath();
+      ctx.moveTo(-10, 0);
+      ctx.lineTo(-16, -6);
+      ctx.lineTo(-16, 6);
+      ctx.closePath();
+      ctx.fill();
+      // 鱼眼
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(5, -1, 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.shadowBlur = 0;
+
+
+      // 4. 根据成长值绘制大树
+      const t = Math.min(waterCount, MAX_GROWTH) / MAX_GROWTH;
+
+      const trunkHeight = 20 + t * 150;        
+      const trunkWidth = 8 + t * 22;           
+      const crownRadius = 12 + t * 60;         
+      const leafLayers = 1 + Math.floor(t * 3.99); 
+      const trunkTopY = GROUND_Y - trunkHeight;
+
+      // 树干渐变
+      const trunkGrad = ctx.createLinearGradient(BASE_X - trunkWidth/2, trunkTopY, BASE_X + trunkWidth/2, GROUND_Y);
+      trunkGrad.addColorStop(0, '#7b5a3b');
+      trunkGrad.addColorStop(0.6, '#5f4228');
+      trunkGrad.addColorStop(1, '#3d2b1b');
+      ctx.fillStyle = trunkGrad;
+      ctx.shadowColor = '#2d2d1c';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 4;
+      ctx.beginPath();
+      ctx.moveTo(BASE_X - trunkWidth/2, GROUND_Y);
+      ctx.lineTo(BASE_X - trunkWidth/3, trunkTopY);
+      ctx.lineTo(BASE_X + trunkWidth/3, trunkTopY);
+      ctx.lineTo(BASE_X + trunkWidth/2, GROUND_Y);
+      ctx.closePath();
+      ctx.fill();
+
+      // 树干纹理
+      ctx.shadowBlur = 0; 
+      ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = '#3d2b1b';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 5; i++) {
+        let yPos = GROUND_Y - 20 - i * (trunkHeight / 6);
+        if (yPos < trunkTopY) continue;
+        let offset = (i % 2 === 0) ? 3 : -2;
+        ctx.beginPath();
+        ctx.moveTo(BASE_X - trunkWidth/3 + offset, yPos);
+        ctx.lineTo(BASE_X + trunkWidth/3 - offset, yPos - 6);
+        ctx.stroke();
+      }
+
+      // --- 带有“克”字的木牌 ---
+      let signX = BASE_X + trunkWidth/2 + 15;
+      let signY = GROUND_Y - 30; 
+      // 木牌支柱
+      ctx.fillStyle = '#5f4228';
+      ctx.fillRect(signX + 5, signY, 4, 30);
+      // 木牌本体
+      ctx.fillStyle = '#d9b382';
+      ctx.beginPath();
+      ctx.roundRect(signX - 10, signY - 15, 34, 22, 4);
+      ctx.fill();
+      ctx.strokeStyle = '#8b5a2b';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      // 木牌上的字
+      ctx.fillStyle = '#2d1a0f';
+      ctx.font = 'bold 14px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('克', signX + 7, signY - 4);
+
+
+      // ---- 绘制树冠 ----
+      const crownCenterY = trunkTopY - crownRadius * 0.4;
+      const leafColor1 = `hsl(${95 - t * 15}, 70%, ${45 + t * 15}%)`; 
+      const leafColor2 = `hsl(${85 - t * 10}, 75%, ${40 + t * 18}%)`;
+
+      ctx.shadowColor = '#2a4a1e';
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetY = 3;
+
+      for (let layer = 0; layer < leafLayers; layer++) {
+        let layerFactor = layer / (leafLayers - 1 || 1); 
+        let radius = crownRadius * (0.9 - layer * 0.1); 
+        let offsetY = -layer * crownRadius * 0.5; 
+        let shiftX = (layer % 2 === 0) ? 5 : -5;
+        let centerX = BASE_X + shiftX * 1.2;
+        let centerY = crownCenterY + offsetY;
+
+        ctx.fillStyle = (layer % 2 === 0) ? leafColor1 : leafColor2;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        let subCount = 2 + layer;
+        for (let s = 0; s < subCount; s++) {
+          let angle = (s / subCount) * Math.PI * 2 + layer * 1.2;
+          let dist = radius * 0.65;
+          let subX = centerX + Math.cos(angle) * dist;
+          let subY = centerY + Math.sin(angle) * dist * 0.8;
+          let subR = radius * 0.55;
+          ctx.fillStyle = (layer % 3 === 0) ? leafColor2 : leafColor1;
+          ctx.beginPath();
+          ctx.arc(subX, subY, subR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 树枝
+      if (t > 0.3) {
+        ctx.shadowBlur = 8;
+        ctx.strokeStyle = '#6b4e30';
+        ctx.lineWidth = 4 + t * 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(BASE_X - trunkWidth/5, trunkTopY + 10);
+        ctx.lineTo(BASE_X - 30 - t * 40, trunkTopY - 15 - t * 25);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(BASE_X + trunkWidth/5, trunkTopY + 14);
+        ctx.lineTo(BASE_X + 32 + t * 42, trunkTopY - 18 - t * 20);
+        ctx.stroke();
+      }
+
+      // 小果子
+      if (t > 0.6) {
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = '#a1662f';
+        for (let i = 0; i < 6; i++) {
+          let angle = i * 1.2 + 0.5;
+          let dist = 30 + t * 30;
+          let fruitX = BASE_X + Math.cos(angle) * dist;
+          let fruitY = crownCenterY - 20 + Math.sin(angle) * dist * 0.7;
+          ctx.fillStyle = '#d94f4f';
+          ctx.beginPath();
+          ctx.arc(fruitX, fruitY, 5 + t * 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#f5e56b';
+          ctx.beginPath();
+          ctx.arc(fruitX - 1, fruitY - 2, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.shadowColor = 'transparent';
+
+      // 小苗
+      if (t < 0.2) {
+        ctx.fillStyle = '#78b84a';
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#2f5a1e';
+        ctx.beginPath();
+        ctx.ellipse(BASE_X - 12, trunkTopY - 4, 10, 6, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(BASE_X + 13, trunkTopY - 2, 10, 6, 0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      // 更新UI
+      waterDisplay.textContent = waterCount;
+      const progressPercent = (Math.min(waterCount, MAX_GROWTH) / MAX_GROWTH) * 100;
+      progressFill.style.width = progressPercent + '%';
+    }
+
+    // 浇水动作
+    function waterTree() {
+      if (waterCount < MAX_GROWTH) {
+        waterCount++;
+        drawScene();
+        
+        // 触发彩蛋逻辑
+        if (waterCount === MAX_GROWTH) {
+            setTimeout(() => {
+                eggModal.classList.add('show');
+            }, 500); 
+        }
+      } else {
+        waterCount++;
+        drawScene();
+      }
+    }
+
+    // 重置游戏
+    function resetGame() {
+      waterCount = 0;
+      eggModal.classList.remove('show');
+      drawScene();
+    }
+
+    // 事件绑定
+    canvas.addEventListener('click', waterTree);
+    resetBtn.addEventListener('click', resetGame);
+    
+    // 关闭彩蛋按钮
+    closeEggBtn.addEventListener('click', () => {
+        eggModal.classList.remove('show');
+        // 如果你想让“回到宿舍”直接跳回主页，把下面这行的注释去掉：
+        /window.location.href = 'https://yuansutech.github.io/bbs/blog/yuansu/tech-yuansu/feiyu/xiaoke/kecat/kemaomao/blogs/page004.html';
+    });
+
+    // 初始化
+    drawScene();
+    
+    // 动画循环
+    function animate() {
+        drawScene();
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    // 鼠标水滴样式
+    canvas.style.cursor = 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\' viewBox=\'0 0 32 32\'><circle cx=\'16\' cy=\'16\' r=\'14\' fill=\'%234a9eff\' opacity=\'0.6\'/><circle cx=\'14\' cy=\'14\' r=\'6\' fill=\'white\' opacity=\'0.8\'/><path d=\'M16 2 L20 10 L12 10 Z\' fill=\'%231e6bc9\'/></svg>") 16 16, auto';
+  })();
+</script>
+</body>
+</html>
