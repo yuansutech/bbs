@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuansu BBS 博客</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="navbar">
+    <div class="logo">
+      <span>▶</span> Yuansu BBS 博客
+    </div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="搜索博客、作者..." aria-label="搜索博客" autocomplete="off">
+      <button id="searchBtn" aria-label="搜索">🔍</button>
+    </div>
+
+<div class="nav-actions">
+  <a href="upload.html" class="icon-btn icon-upload" title="发布博客">⬆</a>
+  <a href="notice.html" class="icon-btn icon-bell" title="通知">🔔</a>
+  <a href="self.html" class="avatar" title="个人中心">U</a>
+  <a href="https://gemini.google.com" class="ad-btn" title="[AD][Agent]Ask Gemini For Help">🤖 [AD]Ask Gemini</a>
+  <a href="chat.html" class="ad-btn" title="[AI]Ask Gemini(镜像站，国内无法访问使用这个) For Help">🐳 [AD]Ask Gemini(镜像站)</a>
+</div>
+
+
+  </header>
+
+  <!-- 主体 -->
+  <main class="main-content">
+    <div class="section-title" id="sectionTitle">🔥 推荐博客</div>
+    <div class="video-grid" id="videoGrid"></div>
+  </main>
+
+  <footer class="footer">
+    © 2025 Yuansu BBS博客 · 开发者的天堂
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById('videoGrid');
+      const sectionTitle = document.getElementById('sectionTitle');
+      const searchInput = document.getElementById('searchInput');
+      const searchBtn = document.getElementById('searchBtn');
+
+      let currentKeyword = '';
+
+      function getInitial(name) {
+        return name ? name.trim().charAt(0).toUpperCase() : '?';
+      }
+
+      function escapeRegExp(s) {
+        return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function highlight(text, keyword) {
+        if (!keyword) return text;
+        const re = new RegExp(`(${escapeRegExp(keyword)})`, 'gi');
+        return text.replace(re, '<span class="search-highlight">$1</span>');
+      }
+
+      function filterData(keyword) {
+        const kw = keyword.trim().toLowerCase();
+        if (!kw) return VIDEO_DATA;
+        return VIDEO_DATA.filter((v) => {
+          const inTitle = v.title && v.title.toLowerCase().includes(kw);
+          const inChannel = v.channel && v.channel.toLowerCase().includes(kw);
+          return inTitle || inChannel;
+        });
+      }
+
+      function renderCards(keyword = '') {
+        const list = filterData(keyword);
+
+        if (!keyword) {
+          sectionTitle.textContent = '🔥 推荐博客';
+        } else {
+          sectionTitle.textContent = `🔍 搜索结果：${keyword}`;
+        }
+
+        if (!list.length) {
+          grid.innerHTML = `
+            <div class="no-result">
+              <span class="emoji">🔎</span>
+              没有找到与 <strong>${keyword}</strong> 相关的博客<br>
+              <span style="font-size:13px;color:#666;">试试其他关键词，或清空搜索框查看全部</span>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map((v) => `
+          <div class="video-card" data-link="${v.src}">
+            <div class="video-thumbnail">
+              <img src="${v.cover}" alt="${v.title}" loading="lazy"
+                   onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(145deg,#1e2b3a,#2f3f4e)';">
+              <div class="play-overlay"></div>
+            </div>
+            <div class="video-info">
+              <div class="video-title">${highlight(v.title, keyword)}</div>
+              <div class="video-meta">
+                <span class="channel-icon">${getInitial(v.channel)}</span>
+                <span>${highlight(v.channel || '未知作者', keyword)}</span>
+                <span class="dot">•</span> ${v.views || '0次阅读'}
+                <span class="dot">•</span> ${v.date || ''}
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        // 卡片点击：跳转 src 里面的链接，不再播放视频
+        grid.querySelectorAll('.video-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const gotoUrl = card.dataset.link;
+            if(gotoUrl){
+              // 当前窗口打开
+              //location.href = gotoUrl;
+              // 如果想要新标签打开就注释上面，启用下面这行
+              window.open(gotoUrl,'_blank');
+            }
+          });
+        });
+      }
+
+      function doSearch() {
+        currentKeyword = searchInput.value.trim();
+        renderCards(currentKeyword);
+      }
+
+      let searchTimer = null;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(doSearch, 200);
+      });
+
+      searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          clearTimeout(searchTimer);
+          doSearch();
+        }
+      });
+
+      searchBtn.addEventListener('click', () => {
+        clearTimeout(searchTimer);
+        doSearch();
+      });
+
+      renderCards();
+    })();
+  </script>
+</body>
+</html>

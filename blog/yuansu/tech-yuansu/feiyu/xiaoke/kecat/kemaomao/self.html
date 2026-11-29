@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 · Yuansu BBS 博客</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0f0f0f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      background-color: #0a0a0a;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #ff3b5c;
+      font-size: 28px;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .profile-card {
+      background-color: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .big-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e74c3c, #e67e22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 48px;
+      color: #fff;
+      margin: 0 auto 20px auto;
+      box-shadow: 0 4px 16px rgba(231, 76, 60, 0.4);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      background-color: #ff3b5c;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .back-btn:hover {
+      background-color: #e63551;
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <span>▶</span> Yuansu BBS 博客
+    </a>
+  </header>
+
+  <main class="main-content">
+    <div class="profile-card">
+      <div class="big-avatar">N</div>
+      <h1>个人中心</h1>
+      <p>地区🌏：中国  性别：♂</p>
+      <a href="index.html" class="back-btn">返回首页</a>
+    </div>
+  </main>
+</body>
+</html>

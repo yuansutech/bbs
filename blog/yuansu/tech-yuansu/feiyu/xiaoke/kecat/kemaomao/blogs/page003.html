@@ -1,0 +1,77 @@
+<title>Blog Page 003</title>
+<h1>Blog 003</h1>
+<p data-pm-slice="1 1 []">就在前两天，MiniMax 正式开源发布了全新的图像生成模型 <strong>MiniMax-H3-Image</strong>！这次的更新可以说相当有看点，首先，它支持原生直出高达 <strong>1600 万像素</strong>的高清图片。注意，这里说的是原生生成，并不是像我们平时使用 ComfyUI 那样，先生成一张低分辨率图片，再通过超分辨率模型进行放大，因此能够更好地保留画面细节和纹理。同时，它还将文生图和图像编辑整合到了同一个模型中，最多可以同时输入 16 张参考图片，完成一次图片生成或编辑任务，据官方展示，整个过程最快只需要 10 秒左右！</p>
+<p data-pm-slice="1 1 []"><img fetchpriority="high" decoding="async" class="alignnone size-full wp-image-26047" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261115094818_131268.webp" alt="" width="1672" height="941" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261115094818_131268.webp 1672w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115094818_131268-748x421.webp 748w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115094818_131268-768x432.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115094818_131268-1536x864.webp 1536w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115094818_131268-520x293.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115094818_131268-940x529.webp 940w" sizes="(max-width: 1672px) 100vw, 1672px" /></p>
+<p>&nbsp;</p>
+<p>更重要的是，<strong>MiniMax-H3-Image 采用开源权重的方式发布</strong>，这意味着我们不必依赖官方在线平台，也不需要购买昂贵的 API 服务，任何人都可以免费下载模型，在自己的电脑上进行本地部署和使用。</p>
+<p>&nbsp;</p>
+<p>当然，相信很多老司机最关心的还是它的图片生成限制问题，尤其是 NSFW 内容。根据目前的实际测试，它在这方面的限制相对宽松，能够生成一些尺度更大的图片，给创作带来了更多自由度。</p>
+<p><img decoding="async" class="wp-image-26048 aligncenter" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261115094847_691838.webp" alt="" width="741" height="711" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261115094847_691838.webp 1200w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115094847_691838-439x421.webp 439w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115094847_691838-768x736.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115094847_691838-520x498.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115094847_691838-940x901.webp 940w" sizes="(max-width: 741px) 100vw, 741px" /></p>
+<p>具体效果这里就不方便展示了，感兴趣的朋友可以自己部署体验。接下来，我们就一步一步带大家看看，如何在自己的电脑上免费部署 MiniMax-H3-Image，真正实现本地生成、免费使用！</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h1>部署教程：</h1>
+<p>&nbsp;</p>
+<h2>一、LocModel 一键本地部署</h2>
+<p>LocModel 是一款面向普通用户和 AI 爱好者的本地 AI 部署与运行工具，非常适合新手！简单来说，它希望解决一个问题：以前想在自己的电脑上运行开源 AI 模型，需要安装 Python、配置 CUDA、下载各种依赖、修改启动参数，甚至还要折腾 ComfyUI、Ollama、llama.cpp 等工具。</p>
+<p>LocModel 把这些复杂操作整合到了一个桌面软件中，让用户不需要掌握复杂的命令行，也能在自己的电脑上部署和运行开源 AI 模型。它并不只是一个大模型聊天软件，而是逐渐发展成集 大语言模型、AI 图片生成、AI 视频生成和 Agent 智能体 于一体的本地 AI 工作平台。</p>
+<p>&nbsp;</p>
+<h4>LocModel 官方下载：<span style="color: #0000ff;"><a style="color: #0000ff;" href="https://locmodel.com">https://locmodel.com</a></span></h4>
+<p>&nbsp;</p>
+<p><img decoding="async" class="alignnone size-full wp-image-26050" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261115095120_812685-scaled.webp" alt="" width="2560" height="1440" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261115095120_812685-scaled.webp 2560w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095120_812685-748x421.webp 748w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095120_812685-768x432.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095120_812685-1536x864.webp 1536w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095120_812685-2048x1152.webp 2048w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095120_812685-520x293.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095120_812685-940x529.webp 940w" sizes="(max-width: 2560px) 100vw, 2560px" /></p>
+<p>&nbsp;</p>
+<p>下载安装Locmodel后，在模型中心，找到里面的 搜索Huggingface 选项，然后在里面搜索模型的关键词：MiniMax-H3-Image，就可以在线下载了，需要注意的是，如果你不在海外，需要自己解决外网环境，因为模型是来自国外的模型开源平台，需要魔法上网才能下载！</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-26053" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261115095532_589378-scaled.webp" alt="" width="2560" height="1440" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261115095532_589378-scaled.webp 2560w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095532_589378-748x421.webp 748w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095532_589378-768x432.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095532_589378-1536x864.webp 1536w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095532_589378-2048x1152.webp 2048w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095532_589378-520x293.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095532_589378-940x529.webp 940w" sizes="auto, (max-width: 2560px) 100vw, 2560px" /></p>
+<p>&nbsp;</p>
+<p>当然 Locmodel 不仅可以本地生成图片，编辑图片，也可以通过图片生成视频，效果非常不错！不再需要你配置任何的复杂环境，在上面通过鼠标点击，就能轻松一键生成你需要的图片、视频内容，完全不受限！</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-26054" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261115095753_352226-scaled.webp" alt="" width="2560" height="1440" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261115095753_352226-scaled.webp 2560w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095753_352226-748x421.webp 748w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095753_352226-768x432.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095753_352226-1536x864.webp 1536w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095753_352226-2048x1152.webp 2048w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095753_352226-520x293.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115095753_352226-940x529.webp 940w" sizes="auto, (max-width: 2560px) 100vw, 2560px" /></p>
+<p>&nbsp;</p>
+<h2>二、ComfyUI 本地部署</h2>
+<p>当然如果你有一定的手动能力，希望可以做到更精细的控制，那么可以使用ComfyUI 客户端，它是一款开源的本地 AI 图像、视频生成工具，最大的特点就是采用了节点式工作流（Node-Based Workflow）。用户可以通过连接不同的功能节点，自由组合模型、提示词、图片输入、采样器、超分辨率等组件，搭建属于自己的 AI 生成工作流。</p>
+<p>&nbsp;</p>
+<h3>1、ComfyUI 官方下载：【<strong><span style="color: #0000ff;"><a style="color: #0000ff;" href="https://comfy.org/download/">点击前往</a></span></strong>】</h3>
+<p>&nbsp;</p>
+<h3><img loading="lazy" decoding="async" class="wp-image-26067 aligncenter" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261115101353_686881.webp" alt="" width="704" height="396" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261115101353_686881.webp 1200w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101353_686881-748x421.webp 748w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101353_686881-768x432.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101353_686881-520x293.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101353_686881-940x529.webp 940w" sizes="auto, (max-width: 704px) 100vw, 704px" /></h3>
+<h3></h3>
+<h3></h3>
+<h3>开源模型下载</h3>
+<p>&nbsp;</p>
+<p><strong>1、MiniMax-H3-Image 主模型 【<span style="color: #0000ff;"><a style="color: #0000ff;" href="https://huggingface.co/Comfy-Org/MiniMax-H3-Image/tree/main/diffusion_models">点击前往</a></span>】 或 </strong><strong>【<span style="color: #0000ff;"><a style="color: #0000ff;" href="https://pan.quark.cn/s/defcdd512bfa">网盘下载</a></span>】、【<span style="color: #0000ff;"><a style="color: #0000ff;" href="https://git.cloudeop.com/repo.php?id=4bab681b">备用下载</a></span>】</strong></p>
+<p>&nbsp;</p>
+<p>里面有3个不同的模型，分别支持8G、12G、16G以上的显存，大家可以根据自己的需求进行下载，或者全部下载下都可以，下载以后将其放入diffusion_models文件夹</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-26059" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261115100331_190186-scaled.webp" alt="" width="2560" height="722" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261115100331_190186-scaled.webp 2560w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100331_190186-750x211.webp 750w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100331_190186-768x217.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100331_190186-1536x433.webp 1536w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100331_190186-2048x578.webp 2048w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100331_190186-520x147.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100331_190186-940x265.webp 940w" sizes="auto, (max-width: 2560px) 100vw, 2560px" /></p>
+<p>&nbsp;</p>
+<p><strong>2、VAE 编解码  ：【<span style="color: #0000ff;"><a style="color: #0000ff;" href="https://huggingface.co/Comfy-Org/MiniMax-H3-Image/tree/main/vae">点击前往</a></span>】、或 【<span style="color: #0000ff;"><a style="color: #0000ff;" href="https://pan.quark.cn/s/cb248c9b4c63">网盘下载</a></span>】</strong></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>vae总共就1个文件，下载后将其放入到vae文件夹下</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-26063" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261115100659_788233-scaled.webp" alt="" width="2560" height="274" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261115100659_788233-scaled.webp 2560w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100659_788233-750x80.webp 750w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100659_788233-768x82.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100659_788233-1536x165.webp 1536w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100659_788233-2048x220.webp 2048w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100659_788233-520x56.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100659_788233-940x101.webp 940w" sizes="auto, (max-width: 2560px) 100vw, 2560px" /></p>
+<p>&nbsp;</p>
+<p><strong>3、文本编码器：【<span style="color: #0000ff;"><a style="color: #0000ff;" href="https://huggingface.co/Comfy-Org/MiniMax-H3-Image/tree/main/text_encoders">点击前往</a></span>】、或 【<span style="color: #0000ff;"><a style="color: #0000ff;" href="https://git.cloudeop.com/repo.php?id=517d1b52">网盘下载</a></span>】</strong></p>
+<p>文本编码器同样有3个，分别支持我们后面的3个不同版本的工作流，建议根据自己的需要进行下载</p>
+<p>&nbsp;</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-26061" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261115100504_816411-scaled.webp" alt="" width="2560" height="428" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261115100504_816411-scaled.webp 2560w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100504_816411-750x125.webp 750w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100504_816411-768x128.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100504_816411-1536x257.webp 1536w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100504_816411-2048x342.webp 2048w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100504_816411-520x87.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115100504_816411-940x157.webp 940w" sizes="auto, (max-width: 2560px) 100vw, 2560px" /></p>
+<p>&nbsp;</p>
+<h3>工作流下载</h3>
+<p>minimax-h3-image的工作流总共有3个，分别支持8G、12G、16G 及以上的显存，可以说已经照顾了觉大部分人的电脑配置了，哪怕你只要8g左右的显存，也可以轻松本地部署运行！</p>
+<p>&nbsp;</p>
+<p><strong>工作流下载：【<a href="https://huggingface.co/vyrekai/minimax-h3-image-comfyui-workflows/tree/main">点击前往</a>】</strong></p>
+<p>&nbsp;</p>
+<p><img loading="lazy" decoding="async" class="wp-image-26065 aligncenter" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261115101015_823048.webp" alt="" width="833" height="173" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261115101015_823048.webp 1737w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101015_823048-750x155.webp 750w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101015_823048-768x159.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101015_823048-1536x318.webp 1536w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101015_823048-520x108.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101015_823048-940x195.webp 940w" sizes="auto, (max-width: 833px) 100vw, 833px" /></p>
+<p>&nbsp;</p>
+<p>上面的数值就代表对应的显存大小，选择适合自己的工作流即可，下载后将其拖入到ComfyUI客户端就可以本地免费、自由、完全不受限制的使用！</p>
+<p>&nbsp;</p>
+<h1>视频教程：</h1>
+<p>&nbsp;</p>
+<div class="video-container"><iframe loading="lazy" title="MiniMax H3-Image 正式开源！发布即“越狱”，原生1600万像素，10秒生成高清大图，文生图+图片编辑，免费本地部署！| 零度解说" width="740" height="416" src="https://www.youtube.com/embed/3-Y-sysiY7I?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<h2>三、Google Colab 云端部署</h2>
+<p>&nbsp;</p>
+<p>Google Colab 就是谷歌提供的一个免费在线编程工具，你打开浏览器就能直接写代码、跑程序，还能免费借用它的高性能电脑（包括显卡）来做AI实验或处理大数据，完全不用自己装软件或买昂贵设备！</p>
+<p>&nbsp;</p>
+<p><strong>云端一键部署Minimax H3 image 模型：【<span style="color: #0000ff;"><a style="color: #0000ff;" href="https://drive.google.com/file/u/0/d/1QfXKKbwQ0LfXgviy_3HOitk0Qd-5sSNX/edit">点击前往</a></span>】</strong></p>
+<p>&nbsp;</p>
+<p>注意，它需要 Google 授权才可以使用，进入会进入到如下界面，访问权限选择：编辑者 ，然后申请权限，通过就可以免费在 Google 云服务器上使用免费的云GPU了，速度也非常快！</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-26070" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261115101746_939928-scaled.webp" alt="" width="2560" height="1422" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261115101746_939928-scaled.webp 2560w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101746_939928-750x417.webp 750w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101746_939928-768x427.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101746_939928-1536x853.webp 1536w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101746_939928-2048x1138.webp 2048w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101746_939928-520x289.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115101746_939928-940x522.webp 940w" sizes="auto, (max-width: 2560px) 100vw, 2560px" /></p>
+<p>&nbsp;</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-26072" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261115102007_870482-scaled.webp" alt="" width="2560" height="1527" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261115102007_870482-scaled.webp 2560w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115102007_870482-706x421.webp 706w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115102007_870482-768x458.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115102007_870482-1536x916.webp 1536w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115102007_870482-2048x1222.webp 2048w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115102007_870482-520x310.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261115102007_870482-940x561.webp 940w" sizes="auto, (max-width: 2560px) 100vw, 2560px" /></p>
+<p>&nbsp;</p>

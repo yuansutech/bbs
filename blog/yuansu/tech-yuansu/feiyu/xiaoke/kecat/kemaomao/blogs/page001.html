@@ -1,0 +1,38 @@
+<title>Blog Page 001</title>
+<h1>Blog 001</h1>
+<h2>免费 AI 对口型视频教程！只需一张图片和一首歌，本地部署轻松生成 AI 唱歌视频</h2>
+<h2>最近，相信大家在网上或者短视频平台上，经常能看到各种由 AI 生成的对口型唱歌视频。无论是让照片中的人物开口唱歌，还是让静态图片中的角色随着音乐自然地做出表情和动作，现在都可以通过 AI 轻松实现。</h2>
+<h2>其实，它的制作原理并不复杂，只需要准备一张人物图片和一首歌曲，再借助免费的 AI 软件，就能自动生成一段逼真的 AI 唱歌视频。</h2>
+<h2>整个过程无需专业的视频剪辑技术，也不需要复杂的操作，甚至不需要将素材上传到第三方平台，在本地电脑上就能完成，真正做到免费、简单又方便。即使你是第一次接触 AI 视频制作的新手，也可以轻松上手。</h2>
+<h2>本期教程，我们就来演示如何通过 LocModel 在本地部署并使用这项 AI 视频生成功能。从软件下载、环境配置到实际生成视频，整个过程都会进行详细演示。</h2>
+<h1>部署教程</h1>
+<p>&nbsp;</p>
+<h3>1、 下载 LocModel</h3>
+<p>需要注意的是，目前这项功能需要使用 LocModel 3.5.0 或更新版本，如果你之前已经安装过旧版本，记得先升级到最新版，否则可能无法找到或正常使用这项功能。</p>
+<p>&nbsp;</p>
+<p><strong>LocModel 最新版下载：<a href="https://locmodel.com"><span style="color: #0000ff;">https://locmodel.com</span></a></strong></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><strong>音频文件案例</strong></p>
+<p>音频文件大家可以去网上下载，比如任意歌曲，对话等，下方我通过几个测试案例的音频，需要的可以自己下载：</p>
+<audio class="wp-audio-shortcode" id="audio-26110-1" preload="none" style="width: 100%;" controls="controls"><source type="audio/mpeg" src="https://www.freedidi.com/wp-content/uploads/2026/11/0.mp3?_=1" /><a href="https://www.freedidi.com/wp-content/uploads/2026/11/0.mp3">https://www.freedidi.com/wp-content/uploads/2026/11/0.mp3</a></audio>
+<audio class="wp-audio-shortcode" id="audio-26110-2" preload="none" style="width: 100%;" controls="controls"><source type="audio/mpeg" src="https://www.freedidi.com/wp-content/uploads/2026/11/1.mp3?_=2" /><a href="https://www.freedidi.com/wp-content/uploads/2026/11/1.mp3">https://www.freedidi.com/wp-content/uploads/2026/11/1.mp3</a></audio>
+<audio class="wp-audio-shortcode" id="audio-26110-3" preload="none" style="width: 100%;" controls="controls"><source type="audio/mpeg" src="https://www.freedidi.com/wp-content/uploads/2026/11/2.mp3?_=3" /><a href="https://www.freedidi.com/wp-content/uploads/2026/11/2.mp3">https://www.freedidi.com/wp-content/uploads/2026/11/2.mp3</a></audio>
+<audio class="wp-audio-shortcode" id="audio-26110-4" preload="none" style="width: 100%;" controls="controls"><source type="audio/mpeg" src="https://www.freedidi.com/wp-content/uploads/2026/11/3.mp3?_=4" /><a href="https://www.freedidi.com/wp-content/uploads/2026/11/3.mp3">https://www.freedidi.com/wp-content/uploads/2026/11/3.mp3</a></audio>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><strong>2、准备图片</strong></p>
+<p>图片对话，无论是男生、女生你都可以自己决定，实在不行就让AI帮你生成，比如上传任意一张人物图片到ChatGPT，然后输入提示词：</p>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">通过这个人物，生成一个在麦克风前唱歌的图片</pre>
+<p>&nbsp;</p>
+<p>就可以快速得到这样一个非常完美的图片素材</p>
+<p>&nbsp;</p>
+<p><img decoding="async" class="alignnone size-full wp-image-26114" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261120044118_273830-scaled.webp" alt="" width="2560" height="1439" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261120044118_273830-scaled.webp 2560w, https://www.freedidi.com/wp-content/uploads/2026/11/20261120044118_273830-750x421.webp 750w, https://www.freedidi.com/wp-content/uploads/2026/11/20261120044118_273830-768x432.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261120044118_273830-1536x863.webp 1536w, 20261120044118_273830-2048x1151.webp 2048w, https://www.freedidi.com/wp-content/uploads/2026/11/20261120044118_273830-520x292.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261120044118_273830-940x528.webp 940w" sizes="(max-width: 2560px) 100vw, 2560px" /></p>
+<p>&nbsp;</p>
+<h3>3、准备音乐</h3>
+<p>这个就更简单了，在网上下载任意你需要的音乐，视频文件也可以，支持mp3、mp4、wav等格式的音视频文件，上传以后Lomode 支持自动分离人声和背景音</p>
+<p>&nbsp;</p>
+<p><img loading="lazy" decoding="async" class="wp-image-26115 aligncenter" src="https://www.freedidi.com/wp-content/uploads/2026/11/20261120044338_615333.webp" alt="" width="837" height="1075" srcset="https://www.freedidi.com/wp-content/uploads/2026/11/20261120044338_615333.webp 1670w, https://www.freedidi.com/wp-content/uploads/2026/11/20261120044338_615333-328x421.webp 328w, https://www.freedidi.com/wp-content/uploads/2026/11/20261120044338_615333-768x986.webp 768w, https://www.freedidi.com/wp-content/uploads/2026/11/20261120044338_615333-1196x1536.webp 1196w, https://www.freedidi.com/wp-content/uploads/2026/11/20261120044338_615333-1594x2048.webp 1594w, https://www.freedidi.com/wp-content/uploads/2026/11/20261120044338_615333-520x668.webp 520w, https://www.freedidi.com/wp-content/uploads/2026/11/20261120044338_615333-940x1207.webp 940w" sizes="auto, (max-width: 837px) 100vw, 837px" /></p>
+<p>&nbsp;</p>
+<div class="video-container"><iframe loading="lazy" title="全网爆火的 AI 角色唱歌视频！免费一键制作，零基础也能轻松上手，流程全公开！保姆级教程 + 工具下载！| 零度解说" width="740" height="416" src="https://www.bilibili.com/video/BV11LyaztEhZ/?spm_id_from=333.337.search-card.all.click" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<p>&nbsp;</p>

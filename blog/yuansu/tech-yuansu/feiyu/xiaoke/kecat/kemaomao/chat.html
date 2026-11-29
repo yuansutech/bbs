@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Gemini</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui, -apple-system, Roboto, sans-serif;}
+body{background:#0b0b0f;color:#fff;height:100vh;display:flex;overflow:hidden;}
+
+/* 左侧边栏 */
+.sidebar{width:260px;background:#111117;padding:12px 8px;display:flex;flex-direction:column;gap:6px;}
+.sidebar-logo{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:10px;font-size:20px;font-weight:500;}
+.sparkle{
+  background:linear-gradient(90deg,#4285f4,#34a853,#fbbc05,#ea4335);
+  -webkit-background-clip:text;color:transparent;font-weight:bold;
+}
+.sidebar-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:999px;cursor:pointer;font-size:14px;}
+.sidebar-item:hover{background:#1f1f29;}
+.sidebar-divider{height:1px;background:#272732;margin:10px 4px;}
+.sidebar-small{font-size:13px;color:#aaa;padding:6px 12px;}
+.sidebar-bottom{margin-top:auto;display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;border-radius:999px;}
+.sidebar-bottom:hover{background:#1f1f29;}
+.avatar{width:32px;height:32px;border-radius:50%;background:#ffb74d;display:flex;align-items:center;justify-content:center;color:#000;font-weight:bold;}
+
+/* 主区域 */
+.main{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at center, #0f1830 0%, #000 70%);}
+.main-title{font-size:42px;color:#e8e8ed;margin-bottom:48px;font-weight:400;}
+
+/* 输入框 */
+.input-wrap{display:flex;align-items:center;background:#1b1b24;border-radius:999px;padding:14px 18px;width:min(720px,90vw);gap:12px;}
+.plus-btn{width:28px;height:28px;border-radius:50%;border:1px solid #444;color:#ddd;display:grid;place-items:center;cursor:pointer;font-size:18px;}
+.input-text{flex:1;background:transparent;border:0;color:#fff;font-size:16px;outline:none;}
+.input-text::placeholder{color:#999;}
+.select-wrap{display:flex;align-items:center;color:#ccc;font-size:14px;gap:4px;cursor:pointer;padding:4px 8px;border-radius:6px;}
+.select-wrap:hover{background:#2c2c38;}
+.mic{width:28px;height:28px;border-radius:50%;background:#222;display:grid;place-items:center;cursor:pointer;color:#ddd;}
+
+/* 右上角 Upgrade按钮 */
+.top-right{position:absolute;top:20px;right:24px;display:flex;gap:12px;align-items:center;}
+.upgrade-btn{background:#2554cc;color:#fff;border:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;}
+.icon-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#ddd;}
+.icon-btn:hover{background:#222;}
+</style>
+</head>
+<body>
+<!-- 左侧侧边栏 -->
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <span class="sparkle">✦</span> Gemini
+  </div>
+  <div class="sidebar-item">
+    <span>✍</span> 发起新对话
+  </div>
+  <div class="sidebar-item">
+    <span>📦</span> 库
+  </div>
+  <div class="sidebar-item">
+    <span>🕒</span> 已安排
+  </div>
+  <div class="sidebar-item">
+    <span>⚙</span> 自定义
+  </div>
+  <div class="sidebar-item">
+    <span>⋯</span> 更多
+  </div>
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-small">笔记本</div>
+  <div class="sidebar-item">
+    <span>+</span> 新建笔记本
+  </div>
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-small">全部</div>
+  <div class="sidebar-small">Greating</div>
+  <div class="sidebar-small">About Gemini</div>
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-small">活动记录</div>
+  <div class="sidebar-item">
+    <span>🕘</span> 中国
+  </div>
+  <div class="sidebar-bottom">
+    <div class="avatar">Y</div>
+    <span>Yuansu BBS</span>
+    <span style="margin-left:auto">⚙</span>
+  </div>
+</div>
+
+<!-- 主画面 -->
+<div class="main">
+  <div class="top-right">
+    <div class="icon-btn">⬇</div>
+    <button class="upgrade-btn">Upgrade</button>
+    <div class="icon-btn">⟳</div>
+  </div>
+  <h1 class="main-title">需要我为你做些什么？</h1>
+  <div class="input-wrap">
+    <div class="plus-btn">+</div>
+    <input class="input-text" placeholder="问 Gemini">
+    <div class="select-wrap">自动 <span>▼</span></div>
+    <div class="mic">🎤</div>
+  </div>
+</div>
+</body>
+</html>

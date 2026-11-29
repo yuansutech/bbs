@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>信息中心 · Yuansu BBS 博客</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0f0f0f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      background-color: #0a0a0a;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #ff3b5c;
+      font-size: 28px;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .profile-card {
+      background-color: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 修改：头像改为图片，保留原有尺寸、圆角和阴影 */
+    .big-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 20px auto;
+      box-shadow: 0 4px 16px rgba(231, 76, 60, 0.4);
+      overflow: hidden;          /* 保证圆形裁剪 */
+      background-color: #2a2a2a; /* 图片加载前的底色 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 48px;
+      color: #fff;
+      transition: box-shadow 0.2s;
+    }
+
+    /* 图片自身填满容器，保持比例 */
+    .big-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;         /* 保持比例裁剪成圆形 */
+      display: block;
+    }
+
+    /* 为了更柔和的效果，鼠标悬停时稍微增强阴影（可选） */
+    .big-avatar:hover {
+      box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      background-color: #ff3b5c;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .back-btn:hover {
+      background-color: #e63551;
+      transform: scale(1.02);
+    }
+
+    /* 小屏适配，卡片内边距稍微减小 */
+    @media (max-width: 480px) {
+      .profile-card {
+        padding: 30px 20px;
+      }
+      .big-avatar {
+        width: 90px;
+        height: 90px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <span>▶</span> Yuansu BBS 博客
+    </a>
+  </header>
+
+  <main class="main-content">
+    <div class="profile-card">
+      <!-- 头像区域：使用指定的图片，保留圆形样式，若加载失败显示占位字母U -->
+      <div class="big-avatar">
+        <img 
+          src="https://yuansutech.github.io/share000/user_tx/头像_三人合照_克.png" 
+          alt="用户头像 - 三人合照" 
+          title="三人合照 · 我的头像"
+          onerror="this.style.display='none'; this.parentNode.textContent='U';"
+        >
+      </div>
+      <h1>通知</h1>
+      <p>无信息。</p>
+      <a href="index.html" class="back-btn">返回首页</a>
+    </div>
+  </main>
+</body>
+</html>
