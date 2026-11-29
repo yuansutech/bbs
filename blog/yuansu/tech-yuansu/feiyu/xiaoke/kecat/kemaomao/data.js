@@ -1,4 +1,4 @@
-// data.js
+ // data.js
 // 所有视频数据集中在这里，后期加视频只需往数组里加对象即可
 // cover: 封面图片地址（网络图或本地路径）
 // src:   视频文件地址（.mp4 / .webm 等，或在线地址）
@@ -46,7 +46,7 @@ const VIDEO_DATA = [
     views: "🔥14亿人观看过",
     date: "2月前",
     duration: "31:20",
-    cover: "https://yuansutech.github.io/bbs/blog/yuansu/tech-yuansu/feiyu/xiaoke/kecat/kemaomao/cl.webp",
+    cover: "https://ts1.tc.mm.bing.net/th/id/OIF-C.dMUhdHk5fevWhotXI8BTEw?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     src: "https://space.bilibili.com/3690999140321293"
   },
   {
@@ -58,5 +58,15 @@ const VIDEO_DATA = [
     duration: "31:20",
     cover: "https://img.xn--pssy23gqgbz2d718b.com/display/38/38eafaa3ef3594950ef70b2eb593baca03f06e01aa0fb110bec5d2d76809936d.webp",
     src: "blogs/deepseek-docs/首次调用 API _ DeepSeek API Docs.html"
+  },
+  {
+    id: 8,
+    title: "[Yuansu BBS Blog 作者 首发]我做出了我自己的Q版形象！",
+    channel: "KeMao",
+    views: "0人看过",
+    date: "2026/11/29 18:22",
+    duration: "20:10",
+    cover: "blogs/333.png",
+    src: "blogs/page004.html"
   }
 ];
