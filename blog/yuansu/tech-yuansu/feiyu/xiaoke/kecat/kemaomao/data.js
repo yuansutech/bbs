@@ -46,7 +46,7 @@ const VIDEO_DATA = [
     views: "🔥14亿人观看过",
     date: "2月前",
     duration: "31:20",
-    cover: "https://ts1.tc.mm.bing.net/th/id/OIF-C.dMUhdHk5fevWhotXI8BTEw?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    cover: "https://yuansutech.github.io/bbs/blog/yuansu/tech-yuansu/feiyu/xiaoke/kecat/kemaomao/cl.webp",
     src: "https://space.bilibili.com/3690999140321293"
   },
   {
